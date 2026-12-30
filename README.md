@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # বিশ্বদর্পণ নিউজ পোর্টাল (Bishwa Darpan)
 
 Next.js (App Router) + TypeScript + Tailwind CSS + Supabase (PostgreSQL, Auth, Storage) + Netlify-ভিত্তিক বাংলা নিউজ পোর্টাল।
@@ -30,7 +29,3 @@ Next.js (App Router) + TypeScript + Tailwind CSS + Supabase (PostgreSQL, Auth, S
 
 ## গোপন তথ্য
 `.env.example` শুধু নমুনা। আসল চাবি ও পাসওয়ার্ড শুধু Netlify-র Environment variables-এ রাখুন; GitHub বা চ্যাটে কখনো নয়।
-=======
-# bishwa-darpan-
-Bishwa Darpon – Professional Bangla News Portal
->>>>>>> 4b1595ce69804161c9ff558bd0f72bbbcb3bfe14
