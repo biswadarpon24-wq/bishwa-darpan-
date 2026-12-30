@@ -1,0 +1,17 @@
+# নির্ভরতা ও বিল্ড
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# গোপন তথ্য: কখনো GitHub-এ নয়
+.env
+.env.*
+!.env.example
+
+# অন্যান্য
+.DS_Store
+npm-debug.log*
+.vercel
+.netlify

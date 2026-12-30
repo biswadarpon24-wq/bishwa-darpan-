@@ -1,0 +1,41 @@
+# বান্ডিল অটো-আনপ্যাক: রিপোর মূল ফোল্ডারে bundle-X.zip (যেমন bundle-A.zip) আপলোড করলে
+# এই কাজ সেটি খুলে ফাইলগুলো যথাস্থানে বসিয়ে কমিট করে দেয় এবং zip ফাইলটি মুছে ফেলে।
+name: Apply bundle
+
+on:
+  push:
+    paths:
+      - "bundle-*.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Unpack bundle
+        run: |
+          set -e
+          shopt -s nullglob
+          files=(bundle-*.zip)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "No bundle-*.zip found" >&2
+            exit 1
+          fi
+          for f in "${files[@]}"; do
+            echo "Unpacking $f"
+            unzip -o "$f" -d .
+            rm -f "$f"
+          done
+
+      - name: Commit changes
+        run: |
+          git config user.name "bundle-bot"
+          git config user.email "bundle-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Apply bundle" || echo "Nothing to commit"
+          git push
